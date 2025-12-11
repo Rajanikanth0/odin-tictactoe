@@ -24,3 +24,14 @@ function GameBoard() {
 
   return { getBoard, addToken };
 }
+
+function Cell() {
+  let value = 0;
+  const getValue = () => value;
+
+  const setValue = function(playerToken) {
+    value = playerToken;
+  }
+
+  return { getValue, setValue };
+}
