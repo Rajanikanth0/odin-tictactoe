@@ -1,6 +1,7 @@
 function GameBoard() {
   const rows = 3;
   const columns = 3;
+  const cells = rows * columns;
   
   let valid = false;
   const isValid = () => valid;
@@ -9,16 +10,12 @@ function GameBoard() {
   const getBoard = () => board;
 
   // fill the board with 'Cell' object
-  for (let n = 0; n < rows; n++) {
-    board[n] = [];
-
-    for (let m = 0; m < columns; m++) {
-      board[n].push( Cell() );
-    }
+  for (let n = 0; n < cells; n++) {
+    board.push( Cell() );
   }
 
   const printBoard = function() {
-    const boardDisplay = board.map(row => row.map(cell => cell.getValue()));
+    const boardDisplay = board.map(cell => cell.getValue());
     console.log(boardDisplay);
   }
 
@@ -26,14 +23,10 @@ function GameBoard() {
     // validate each token
     valid = false;
 
-    // cellNumber = 00, 01, 12, 22, ...
-    // row = cellNumber[1], column = cellNumber[2]
-    const [row, column] = cellNumber.split('');
-
     // Invalid Number(cellNumber)
-    if (+row > 2 || +column > 2) return;
-
-    const cell = board[row][column];
+    if (cellNumber > 9 || cellNumber < 0) return;
+    
+    const cell = board[cellNumber];
     // Already taken
     if (cell.getValue()) return;
 
@@ -98,8 +91,8 @@ function GameController(
 
 const game = GameController();
 
-game.playRound("02");
-game.playRound("02"); // filled cell
-game.playRound("12");
-game.playRound("15"); // invalid cellNumber
-game.playRound("20");
+game.playRound("2");
+game.playRound("2"); // filled cell
+game.playRound("5");
+game.playRound("-2"); // invalid cellNumber
+game.playRound("8");
