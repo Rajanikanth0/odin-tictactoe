@@ -3,9 +3,6 @@ function GameBoard() {
   const columns = 3;
   const cells = rows * columns;
   
-  let valid = false;
-  const isValid = () => valid;
-  
   const board = [];
   const getBoard = () => board;
 
@@ -19,23 +16,21 @@ function GameBoard() {
     console.log(boardDisplay);
   }
 
-  const addToken = function(cellNumber, player) {
-    // validate each token
-    valid = false;
-
+  const isCellNumberValid = function(cellNumber) {
     // Invalid Number(cellNumber)
-    if (cellNumber > 9 || cellNumber < 0) return;
+    if (cellNumber > 9 || cellNumber < 0) return false;
     
-    const cell = board[cellNumber];
     // Already taken
-    if (cell.getValue()) return;
+    if (board[cellNumber].getValue()) return false;
 
-    cell.setValue(player.token);
-    // pass cellNumber validation
-    valid = true;
+    return true;
   }
 
-  return { getBoard, printBoard, addToken, isValid };
+  const addToken = function(cellNumber, token) {
+    board[cellNumber].setValue(token);
+  }
+
+  return { getBoard, printBoard, addToken, isCellNumberValid };
 }
 
 function Cell() {
@@ -72,8 +67,9 @@ function GameController(
   }
 
   const playRound = function(cellNumber) {
-    gameBoard.addToken(cellNumber, activePlayer);
-    if ( !gameBoard.isValid() ) return;
+    if ( !gameBoard.isCellNumberValid(cellNumber) ) return;
+
+    gameBoard.addToken(cellNumber, activePlayer.token);
 
     // to group logs
     console.log();
