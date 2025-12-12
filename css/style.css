@@ -23,3 +23,20 @@ body {
   border: medium solid hsl(100, 80%, 20%);
   background-color: hsl(100, 50%, 50%);
 }
+
+.board {
+  height: 100%;
+
+  display: grid;
+  gap: 0.5rem;
+
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.cell {
+  padding: 0;
+
+  border: none;
+  box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem hsl(100, 50%, 30%);
+}
