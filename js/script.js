@@ -7,30 +7,32 @@ function GameBoard() {
   const getBoard = () => board;
 
   // fill the board with 'Cell' object
-  for (let n = 0; n < cells; n++) {
-    board.push( Cell() );
+  for (let n = 0; n < rows; n++) {
+    board[n] = [];
+    for (let m = 0; m < columns; m++) {
+      board[n].push( Cell() );
+    }
   }
 
   const printBoard = function() {
-    const boardDisplay = board.map(cell => cell.getValue());
+    const boardDisplay = board.map(row => row.map(cell => cell.getValue()));
     console.log(boardDisplay);
   }
 
-  const isCellNumberValid = function(cellNumber) {
-    // Invalid Number(cellNumber)
-    if (cellNumber > 9 || cellNumber < 0) return false;
-    
+  const isCellValid = function(cellNumber) {
+    const [row, column] = cellNumber.split("");
     // Already taken
-    if (board[cellNumber].getValue()) return false;
+    if (board[row][column].getValue()) return false;
 
     return true;
   }
 
   const addToken = function(cellNumber, token) {
-    board[cellNumber].setValue(token);
+    const [row, column] = cellNumber.split("");
+    board[row][column].setValue(token);
   }
 
-  return { getBoard, printBoard, addToken, isCellNumberValid };
+  return { getBoard, printBoard, addToken, isCellValid };
 }
 
 function Cell() {
@@ -67,7 +69,7 @@ function GameController(
   }
 
   const playRound = function(cellNumber) {
-    if ( !gameBoard.isCellNumberValid(cellNumber) ) return;
+    if ( !gameBoard.isCellValid(cellNumber) ) return;
 
     gameBoard.addToken(cellNumber, activePlayer.token);
 
@@ -87,8 +89,7 @@ function GameController(
 
 const game = GameController();
 
-game.playRound("2");
-game.playRound("2"); // filled cell
-game.playRound("5");
-game.playRound("-2"); // invalid cellNumber
-game.playRound("8");
+game.playRound("02");
+game.playRound("02"); // filled cell
+game.playRound("01");
+game.playRound("11");
