@@ -8,3 +8,18 @@ html {
 *::after {
   box-sizing: inherit;
 }
+
+body {
+  margin: 0;
+  background-color: hsl(100, 50%, 80%);
+}
+
+.container {
+  width: 20rem;
+  height: 20rem;
+  margin: 1rem;
+  padding: 1rem;
+
+  border: medium solid hsl(100, 80%, 20%);
+  background-color: hsl(100, 50%, 50%);
+}
