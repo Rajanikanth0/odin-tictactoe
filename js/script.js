@@ -155,9 +155,9 @@ function GameController(
 
 function DisplayGame() {
   const controller = GameController();
+  const uiBoard = document.querySelector(".board");
 
-  const renderCells = function() {
-    const uiBoard = document.querySelector(".board");
+  const renderEmptyCells = function() {
     const box = document.createDocumentFragment();
 
     for (let n = 0; n < 3; n++) {
@@ -173,7 +173,17 @@ function DisplayGame() {
     uiBoard.appendChild(box);
   }
 
-  renderCells();
+  const playGame = function(e) {
+    const target = e.target;
+    const cellNumber = target.dataset.cellNumber;
+
+    if (!cellNumber) return;
+
+    controller.playRound(cellNumber);
+  }
+  uiBoard.addEventListener("click", playGame);
+  
+  renderEmptyCells();
 }
 
 const game = DisplayGame();
