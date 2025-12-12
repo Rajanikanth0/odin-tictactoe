@@ -1,7 +1,6 @@
 function GameBoard() {
   const rows = 3;
   const columns = 3;
-  const cells = rows * columns;
   
   const board = [];
   const getBoard = () => board;
@@ -154,14 +153,39 @@ function GameController(
   return { playRound };
 }
 
-const game = GameController();
+function DisplayGame() {
+  const controller = GameController();
 
-game.playRound("01");
-game.playRound("00");
-game.playRound("10");
-game.playRound("11");
-game.playRound("21");
-game.playRound("12");
-game.playRound("22");
-game.playRound("20");
-game.playRound("02");
+  const renderCells = function() {
+    const uiBoard = document.querySelector(".board");
+    const box = document.createDocumentFragment();
+
+    for (let n = 0; n < 3; n++) {
+      for (let m = 0; m < 3; m++) {
+        const cell = document.createElement("button");
+        cell.classList.add("cell");
+        cell.dataset.cellNumber = `${n}${m}`;
+
+        box.appendChild(cell);
+      }
+    }
+
+    uiBoard.appendChild(box);
+  }
+
+  renderCells();
+}
+
+const game = DisplayGame();
+
+// const game = GameController();
+
+// game.playRound("01");
+// game.playRound("00");
+// game.playRound("10");
+// game.playRound("11");
+// game.playRound("21");
+// game.playRound("12");
+// game.playRound("22");
+// game.playRound("20");
+// game.playRound("02");
