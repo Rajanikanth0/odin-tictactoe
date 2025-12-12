@@ -107,21 +107,42 @@ function GameController(
     )
   }
 
+  const isTie = function() {
+    const board = gameBoard.getBoard();
+
+    for (const row of board) {
+      for (const cell of row) {
+        if (cell.getValue() === 0) return false;
+      }
+    }
+
+    return true;
+  }
+
   const playRound = function(cellNumber) {
     if ( !gameBoard.isCellValid(cellNumber) ) return;
+
+    // to group logs
+    console.log();
+    console.log(`placing ${activePlayer.name}'s token at cellNumber ${cellNumber}`);
 
     gameBoard.addToken(cellNumber, activePlayer.token);
 
     if ( wonTheGame(cellNumber) ) {
       console.log();
       console.log(`${activePlayer.name} - WON THE GAME!`);
+      gameBoard.printBoard();
 
       return;
     }
 
-    // to group logs
-    console.log();
-    console.log(`placing ${activePlayer.name}'s token at cellNumber ${cellNumber}`);
+    if ( isTie() ) {
+      console.log();
+      console.log(`THE GAME TIED!`);
+      gameBoard.printBoard();
+      
+      return;
+    }
 
     switchTurn();
     printNewRound();
@@ -135,10 +156,12 @@ function GameController(
 
 const game = GameController();
 
+game.playRound("01");
 game.playRound("00");
-game.playRound("11");
 game.playRound("10");
+game.playRound("11");
+game.playRound("21");
+game.playRound("12");
+game.playRound("22");
 game.playRound("20");
 game.playRound("02");
-game.playRound("21");
-game.playRound("01");
