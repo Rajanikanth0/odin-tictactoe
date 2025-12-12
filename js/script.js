@@ -68,10 +68,56 @@ function GameController(
     console.log(`${activePlayer.name}'s Turn`);
   }
 
+  const wonTheGame = function(cellNumber) {
+    const board = gameBoard.getBoard();
+    const token = activePlayer.token;
+    const [row, column] = cellNumber.split("");
+
+    function checkMatch(rowDelta, columnDelta) {
+      let r = +row;
+      let c = +column;
+      let count = 0;
+
+      while (
+        r >= 0 && r < board.length &&
+        c >= 0 && c < board[r].length &&
+        board[r][c].getValue() === token
+      ) {
+        count++;
+        r += rowDelta;
+        c += columnDelta;
+      }
+
+      return count;
+    }
+
+    function checkDirection(rowDelta, columnDelta) {
+      const total = 
+        checkMatch(rowDelta, columnDelta) +
+        checkMatch(-rowDelta, -columnDelta) - 1; // multiple count on current cell
+
+      return total >= 3;
+    }
+
+    return (
+      checkDirection(0, 1) || // vertical
+      checkDirection(1, 0) || // horizontal
+      checkDirection(1, 1) || // diagonal bottom-right
+      checkDirection(1, -1)   // diagonal bottom-left
+    )
+  }
+
   const playRound = function(cellNumber) {
     if ( !gameBoard.isCellValid(cellNumber) ) return;
 
     gameBoard.addToken(cellNumber, activePlayer.token);
+
+    if ( wonTheGame(cellNumber) ) {
+      console.log();
+      console.log(`${activePlayer.name} - WON THE GAME!`);
+
+      return;
+    }
 
     // to group logs
     console.log();
@@ -89,7 +135,10 @@ function GameController(
 
 const game = GameController();
 
-game.playRound("02");
-game.playRound("02"); // filled cell
-game.playRound("01");
+game.playRound("00");
 game.playRound("11");
+game.playRound("10");
+game.playRound("20");
+game.playRound("02");
+game.playRound("21");
+game.playRound("01");
