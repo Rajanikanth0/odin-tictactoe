@@ -57,6 +57,7 @@ function GameController(
   ];
 
   let activePlayer = players[0];
+  const getActivePlayer = () => activePlayer;
 
   const switchTurn = function() {
     activePlayer = (activePlayer === players[0]) ? players[1] : players[0];
@@ -132,7 +133,7 @@ function GameController(
       console.log(`${activePlayer.name} - WON THE GAME!`);
       gameBoard.printBoard();
 
-      return;
+      return { won: true, tie: false, player: activePlayer };
     }
 
     if ( isTie() ) {
@@ -140,7 +141,7 @@ function GameController(
       console.log(`THE GAME TIED!`);
       gameBoard.printBoard();
       
-      return;
+      return { won: false, tie: true, player: activePlayer };
     }
 
     switchTurn();
@@ -150,7 +151,7 @@ function GameController(
   // Initial Output
   printNewRound();
 
-  return { playRound };
+  return { playRound, getActivePlayer, isCellValid: gameBoard.isCellValid };
 }
 
 function DisplayGame() {
@@ -177,9 +178,26 @@ function DisplayGame() {
     const target = e.target;
     const cellNumber = target.dataset.cellNumber;
 
-    if (!cellNumber) return;
+    if ( !cellNumber ) return;
+    if ( !controller.isCellValid(cellNumber) ) return;
 
-    controller.playRound(cellNumber);
+    const player = controller.getActivePlayer();
+    // return if win or tie
+    const result = controller.playRound(cellNumber);
+    
+    target.textContent = player.token;
+
+    if (result) {
+      uiBoard.removeEventListener("click", playGame);
+
+      if (result.won) {
+        // Win code
+      } else {
+        // Tie code
+      }
+
+      return;
+    }
   }
   uiBoard.addEventListener("click", playGame);
   
