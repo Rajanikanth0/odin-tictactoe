@@ -35,7 +35,7 @@ function GameBoard() {
 }
 
 function Cell() {
-  let value = 0;
+  let value = "";
   const getValue = () => value;
 
   const setValue = function(playerToken) {
@@ -112,7 +112,7 @@ function GameController(
 
     for (const row of board) {
       for (const cell of row) {
-        if (cell.getValue() === 0) return false;
+        if (cell.getValue() === "") return false;
       }
     }
 
@@ -133,7 +133,7 @@ function GameController(
       console.log(`${activePlayer.name} - WON THE GAME!`);
       gameBoard.printBoard();
 
-      return { won: true, tie: false, player: activePlayer };
+      return { won: true };
     }
 
     if ( isTie() ) {
@@ -141,7 +141,7 @@ function GameController(
       console.log(`THE GAME TIED!`);
       gameBoard.printBoard();
       
-      return { won: false, tie: true, player: activePlayer };
+      return { won: false };
     }
 
     switchTurn();
@@ -151,17 +151,17 @@ function GameController(
   // Initial Output
   printNewRound();
 
-  return { playRound, getActivePlayer, isCellValid: gameBoard.isCellValid };
+  return { playRound, getActivePlayer, isCellValid: gameBoard.isCellValid, board: gameBoard.getBoard() };
 }
 
 function DisplayGame() {
   const controller = GameController();
   const uiBoard = document.querySelector(".board");
   const output = document.querySelector(".output");
+  
+  const updateCells = function() {
+    uiBoard.textContent = "";
 
-  output.textContent = `${controller.getActivePlayer().name}'s Turn`;
-
-  const renderEmptyCells = function() {
     const box = document.createDocumentFragment();
 
     for (let n = 0; n < 3; n++) {
@@ -169,56 +169,42 @@ function DisplayGame() {
         const cell = document.createElement("button");
         cell.classList.add("cell");
         cell.dataset.cellNumber = `${n}${m}`;
+        cell.textContent = controller.board[n][m].getValue();
 
         box.appendChild(cell);
       }
     }
 
     uiBoard.appendChild(box);
+    output.textContent = `${controller.getActivePlayer().name}'s Turn`;
   }
 
   const playGame = function(e) {
-    const target = e.target;
-    const cellNumber = target.dataset.cellNumber;
+    const cellNumber = e.target.dataset.cellNumber;
 
     if ( !cellNumber ) return;
     if ( !controller.isCellValid(cellNumber) ) return;
 
-    // return if win or tie
-    target.textContent = controller.getActivePlayer().token;
+    const activePlayer = controller.getActivePlayer();
     const result = controller.playRound(cellNumber);
+    updateCells();
 
-    const player = controller.getActivePlayer();
-
+    // return if win or tie
     if (result) {
       uiBoard.removeEventListener("click", playGame);
 
       if (result.won) {
-        output.textContent = `${player.name} [won the game!]`;
+        output.textContent = `${activePlayer.name} [won the game!]`;
       } else {
         output.textContent = "[The game has tied]";
       }
 
       return;
     }
-
-    output.textContent = `${player.name}'s Turn`;
   }
+
   uiBoard.addEventListener("click", playGame);
-  
-  renderEmptyCells();
+  updateCells();
 }
 
 const game = DisplayGame();
-
-// const game = GameController();
-
-// game.playRound("01");
-// game.playRound("00");
-// game.playRound("10");
-// game.playRound("11");
-// game.playRound("21");
-// game.playRound("12");
-// game.playRound("22");
-// game.playRound("20");
-// game.playRound("02");
