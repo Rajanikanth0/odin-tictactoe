@@ -157,6 +157,9 @@ function GameController(
 function DisplayGame() {
   const controller = GameController();
   const uiBoard = document.querySelector(".board");
+  const output = document.querySelector(".output");
+
+  output.textContent = `${controller.getActivePlayer().name}'s Turn`;
 
   const renderEmptyCells = function() {
     const box = document.createDocumentFragment();
@@ -181,23 +184,25 @@ function DisplayGame() {
     if ( !cellNumber ) return;
     if ( !controller.isCellValid(cellNumber) ) return;
 
-    const player = controller.getActivePlayer();
     // return if win or tie
+    target.textContent = controller.getActivePlayer().token;
     const result = controller.playRound(cellNumber);
-    
-    target.textContent = player.token;
+
+    const player = controller.getActivePlayer();
 
     if (result) {
       uiBoard.removeEventListener("click", playGame);
 
       if (result.won) {
-        // Win code
+        output.textContent = `${player.name} [won the game!]`;
       } else {
-        // Tie code
+        output.textContent = "[The game has tied]";
       }
 
       return;
     }
+
+    output.textContent = `${player.name}'s Turn`;
   }
   uiBoard.addEventListener("click", playGame);
   
