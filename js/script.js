@@ -215,7 +215,7 @@ function DisplayGame() {
       if (result.won) {
         output.textContent = `${activePlayer.name} [won the game!]`;
       } else {
-        output.textContent = "[The game has tied]";
+        output.textContent = "[The game tied]";
       }
 
       return;
