@@ -60,8 +60,8 @@ function GameController(
   const gameBoard = GameBoard();
 
   const players = [
-    { name: player1Name, token: "O" },
-    { name: player2Name, token: "X" },
+    { name: player1Name, token: "X" },
+    { name: player2Name, token: "O" },
   ];
 
   let activePlayer = players[0];

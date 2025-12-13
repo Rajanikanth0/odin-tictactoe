@@ -68,15 +68,16 @@ input {
   background-color: hsl(100, 10%, 90%);
 }
 .restart-button {
-  padding: 0.25rem;
+  padding: 0.5rem;
+  font-size: 1.2rem;
 }
 
 .cell {
   padding: 0;
+  font-size: 2rem;
 }
 
 .cell, .restart-button {
-  font-size: 1.2rem;
   border: none;
   color: hsl(94, 17%, 92%);
   font-weight: bold;
