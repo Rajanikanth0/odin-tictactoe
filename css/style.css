@@ -11,7 +11,7 @@ html {
 
 body {
   margin: 0;
-  background-color: hsl(100, 10%, 80%);
+  background-color: hsl(100, 10%, 90%);
 }
 
 .container {
@@ -39,23 +39,40 @@ body {
 }
 
 .right-part {
-  width: 25rem;
+  width: 30rem;
 
   display: grid;
 }
-
 .output {
   font-family: serif;
   font-size: 2rem;
   font-weight: bold;
 }
+.right-bottom {
+  align-self: end;
+  
+  display: grid;
+  gap: 1rem;
+}
+
+.input {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+input {
+  font: inherit;
+  border: none;
+  padding: 0.5rem 1rem;
+
+  background-color: hsl(100, 10%, 90%);
+}
+.restart-button {
+  padding: 0.25rem;
+}
 
 .cell {
   padding: 0;
-}
-.restart-button {
-  padding: 1rem;
-  align-self: end;
 }
 
 .cell, .restart-button {
