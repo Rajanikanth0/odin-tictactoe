@@ -11,21 +11,25 @@ html {
 
 body {
   margin: 0;
-  background-color: hsl(100, 50%, 80%);
+  background-color: hsl(100, 10%, 80%);
 }
 
 .container {
-  width: 20rem;
-  height: 20rem;
+  /* width: 15rem;
+  height: 15rem; */
   margin: 1rem;
   padding: 1rem;
 
-  border: medium solid hsl(100, 80%, 20%);
-  background-color: hsl(100, 50%, 50%);
+  display: flex;
+  gap: 1rem;
+
+  border: medium solid hsl(100, 10%, 20%);
+  background-color: hsl(100, 20%, 80%);
 }
 
 .board {
-  height: 100%;
+  width: 15rem;
+  height: 15rem;
 
   display: grid;
   gap: 0.5rem;
@@ -34,9 +38,20 @@ body {
   grid-template-rows: repeat(3, 1fr);
 }
 
+.output {
+  width: 20rem;
+  padding: 1rem;
+}
+
 .cell {
   padding: 0;
+  font-size: 1.2rem;
+  color: white;
 
   border: none;
-  box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem hsl(100, 50%, 30%);
+  background-color: hsl(100, 20%, 50%);
+  box-shadow: 0 0 0.1rem 0.1rem hsl(100, 20%, 40%);
+}
+.cell:active {
+  box-shadow: none;
 }
