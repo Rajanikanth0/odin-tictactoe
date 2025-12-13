@@ -54,14 +54,14 @@ function Cell() {
 }
 
 function GameController(
-  player1Name = "John",
-  player2Name = "Wick"
+  player1Name = "Player 1",
+  player2Name = "Player 2"
 ) {
   const gameBoard = GameBoard();
 
   const players = [
-    { name: player1Name, token: 1 },
-    { name: player2Name, token: 2 },
+    { name: player1Name, token: "O" },
+    { name: player2Name, token: "X" },
   ];
 
   let activePlayer = players[0];
@@ -169,11 +169,12 @@ function GameController(
     getActivePlayer,
     isCellValid: gameBoard.isCellValid,
     getBoard: gameBoard.getBoard,
-    resetGame };
+    resetGame
+  };
 }
 
 function DisplayGame() {
-  const controller = GameController();
+  let controller = GameController();
   const uiBoard = document.querySelector(".board");
   const output = document.querySelector(".output");
   const restartButton = document.querySelector(".restart-button");
@@ -222,7 +223,15 @@ function DisplayGame() {
     }
   }
 
+  const getNames = function() {
+    const [p1, p2] = document.querySelectorAll("input");
+    return [p1.value || undefined, p2.value || undefined];
+  }
+
   const printReset = function() {
+    const [p1Name, p2Name] = getNames();
+    controller = GameController(p1Name, p2Name);
+
     controller.resetGame();
     updateCells();
   }
