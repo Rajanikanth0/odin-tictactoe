@@ -31,7 +31,15 @@ function GameBoard() {
     board[row][column].setValue(token);
   }
 
-  return { getBoard, printBoard, addToken, isCellValid };
+  const resetBoard = function() {
+    for (const row of board) {
+      for (const cell of row) {
+        cell.setValue("");
+      }
+    }
+  }
+
+  return { getBoard, printBoard, addToken, isCellValid, resetBoard };
 }
 
 function Cell() {
@@ -148,16 +156,27 @@ function GameController(
     printNewRound();
   }
 
+  const resetGame = function() {
+    gameBoard.resetBoard();
+    activePlayer = players[0];
+  }
+
   // Initial Output
   printNewRound();
 
-  return { playRound, getActivePlayer, isCellValid: gameBoard.isCellValid, board: gameBoard.getBoard() };
+  return { 
+    playRound,
+    getActivePlayer,
+    isCellValid: gameBoard.isCellValid,
+    getBoard: gameBoard.getBoard,
+    resetGame };
 }
 
 function DisplayGame() {
   const controller = GameController();
   const uiBoard = document.querySelector(".board");
   const output = document.querySelector(".output");
+  const restartButton = document.querySelector(".restart-button");
   
   const updateCells = function() {
     uiBoard.textContent = "";
@@ -169,7 +188,7 @@ function DisplayGame() {
         const cell = document.createElement("button");
         cell.classList.add("cell");
         cell.dataset.cellNumber = `${n}${m}`;
-        cell.textContent = controller.board[n][m].getValue();
+        cell.textContent = controller.getBoard()[n][m].getValue();
 
         box.appendChild(cell);
       }
@@ -203,8 +222,15 @@ function DisplayGame() {
     }
   }
 
+  const printReset = function() {
+    controller.resetGame();
+    updateCells();
+  }
+
   uiBoard.addEventListener("click", playGame);
+  restartButton.addEventListener("click", printReset);
+
   updateCells();
 }
 
-const game = DisplayGame();
+DisplayGame();
